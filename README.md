@@ -1,47 +1,74 @@
 # Urban Change Detection with Sentinel-2
 
-Can a model distinguish changes to the built environment between two satellite images of a city it has never seen? This project uses the Onera Satellite Change Detection challenge with real Sentinel-2 image pairs and pixel-level change labels.
+A geospatial machine learning project that finds candidate changes between two satellite acquisitions and exports them for review in GIS. Trained and evaluated on real Sentinel-2 imagery and pixel-level labels from the Onera Satellite Change Detection (OSCD) benchmark.
 
-## First benchmark
+![Real Sentinel-2 before and after imagery over Chongqing, model candidates, quality flags and benchmark labels](example/chongqing-before-after.gif)
 
-The test split spans **10 Sentinel-2 scene pairs and 3,077,936 valid pixels**. Change labels account for **5.2%** of evaluated pixels.
+Chongqing, 14 April 2017 and 2 April 2018. [Brasília comparison](example/brasilia-comparison.png) · [Chongqing comparison](example/chongqing-comparison.png)
 
-| Method | Mean city F1 | Pooled change F1 | Precision | Recall |
+## Benchmark results
+
+| Evaluation and model | Mean scene F1 | Pooled F1 | Precision | Recall |
 | --- | ---: | ---: | ---: | ---: |
-| Spectral difference | 0.338 | 0.336 | 24.0% | 56.4% |
-| Spatial tree | 0.383 | 0.388 | 27.9% | 63.7% |
-| Paired U-Net | 0.383 | 0.469 | 44.2% | 50.0% |
+| Official test, spectral difference | 0.338 | 0.336 | 24.0% | 56.4% |
+| Official test, spatial tree | 0.383 | 0.388 | 27.9% | 63.7% |
+| Official test, paired U-Net | 0.383 | **0.469** | 44.2% | 50.0% |
+| Geographic holdout, paired U-Net | 0.279 | **0.369** | 29.3% | 49.8% |
+| Geographic holdout, stricter review setting | 0.261 | 0.353 | **37.6%** | 33.3% |
 
-The paired U-Net improved pooled F1 over spectral differencing and produced fewer false alerts. It matched the spatial tree on mean city F1 to three decimal places. Performance varied sharply across individual scenes, so the pooled gain gives only part of the picture.
+- **Official test** uses 10 scene pairs, 3,077,936 labeled pixels and 159,077 change pixels. The 14 original training scenes are split into 11 training and three validation scenes. Neighboring Saclay sectors appear in validation and test.
+- **Geographic holdout** retrains on ten geographic groups, validates on four, and tests on six, with 3,201,541 evaluated pixels across 10 test scene pairs. Brasília and Águas Claras form one group. Paris, Bercy and both Saclay sectors form another. Groups stay in one partition. The split reuses the 24 OSCD scene pairs and provides a separate check of geographic generalization on the same data source.
+- **False-alert audit** measures residual registration, cloud and shadow flagging, a vegetation-change proxy and a stricter validation-selected score cutoff. On the official test, registration plus quality screening reduced false-positive pixels from 100,291 to 96,606, but recall fell from 50.0% to 45.0% and precision fell from 44.2% to 42.6%. Registration alone reduced pooled F1 from 0.469 to 0.461. Both options are opt-in for mapping.
+- **Review tradeoff** uses a cutoff selected on validation to reduce false-positive pixels by at least 20% relative to the screened validation baseline while retaining at least half its recall. On the geographic test, the resulting registered, screened setting produced 79,324 false-positive pixels versus 172,659 for the raw benchmark. Recall fell from 49.8% to 33.3%. These are pixel counts and do not estimate how many separate candidate polygons an analyst would review.
 
-![Before-and-after Sentinel-2 images, reference changes, and three model comparisons in Brasília](example/brasilia-comparison.png)
+[Official audit](example/official-audit.csv) · [Geographic holdout audit](example/metro-audit.csv) · [Thresholds, splits and registration estimates](example/quality-audit.json) · [Original baselines by city](example/city-metrics.csv)
 
-[Chongqing before-and-after comparison](example/chongqing-comparison.png) · [Per-city results](example/city-metrics.csv) · [Run configuration](example/run.json)
+## Map a georeferenced pair
 
-The figures use the benchmark acquisitions on 16 September 2015 and 17 October 2017 for Brasília and 14 April 2017 and 2 April 2018 for Chongqing.
-
-## Evaluation design
-
-- **Hold out whole cities.** Use 11 cities for training, three for selecting thresholds and the U-Net epoch, and all 10 official test cities for final evaluation. The validation cities are Cupertino, Rennes, and Saclay East. Saclay East and West are neighboring sectors used for validation and testing, respectively. Both are excluded from training.
-- **Use the public paired imagery.** Work with the four native 10 m visible and near-infrared bands on the dataset-provided aligned grid. The three methods compare robust spectral differencing, gradient boosting on local spectral features, and a shared-encoder U-Net.
-- **Evaluate changed pixels.** Mean city F1 gives each city equal weight. Pooled F1, precision, and recall show how the models perform across all valid test pixels. All model choices use validation cities only.
-- **Inspect errors on imagery.** The before-and-after examples show genuine Sentinel-2 RGB views. Overlays distinguish matches, false alerts, and missed changes. The output masks use the benchmark pixel grid. The rectified source TIFFs used here carry no coordinate reference system.
-
-## Reproduce
-
-Use Python 3.10 or later. The Linux example installs CPU PyTorch and fetches the official mirrored archives using pinned release hashes.
+Use Python 3.10 or later. On Linux with CPU PyTorch, install the dependencies in a virtual environment.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
-python prepare_oscd.py
-python benchmark.py
 ```
 
-Results and model weights are written under `runs/first-benchmark/`. Example masks use 0 for unchanged, 1 for predicted change, and 255 for invalid input.
+Run the command on two included 10 m Sentinel-2 windows from Brittany, France. They have a real UTM grid and exercise the file workflow. These Level-2A scenes have no change labels, so the demo measures geospatial I/O only. [Demo acquisition IDs and output report](example/brittany-smoke.json)
+
+```bash
+python map_change.py \
+  --before example/brittany-before.tif \
+  --after example/brittany-after.tif \
+  --model example/metro-unet.pt \
+  --out runs/brittany-demo
+```
+
+For your input pair, supply co-gridded GeoTIFFs on the same north-up 10 m metre-based projection with bands in red, green, blue and near-infrared order. Adjust the order with `--bands` and reflectance scaling with `--scale`. The optional `--register` attempts a residual translation of up to two pixels. Use `--cirrus-band` for an optional co-gridded B10 in Level-1C data and `--screen-cloud-shadow` to withhold flagged pixels. The program processes cropped areas up to four million pixels by default and requires a new output directory.
+
+| Output | Content |
+| --- | --- |
+| `change.tif` | 0 unchanged, 1 candidate and 255 nodata or withheld |
+| `score.tif` | Uncalibrated model scores on scored pixels |
+| `quality.tif` | 0 clear by heuristic, 1 possible cloud, 2 possible shadow and 255 outside valid overlap |
+| `candidates.geojson` | Four-connected candidate polygons in longitude/latitude. Small components can be excluded with `--min-pixels`. The raster keeps every candidate pixel. |
+| `quality.json` | Grid, thresholds, shift applied, coverage and candidate summary |
+
+Open the GeoTIFFs and GeoJSON together in a GIS to inspect the candidates against the acquisitions.
+
+## Reproduce the evaluations
+
+```bash
+python prepare_oscd.py
+python benchmark.py
+python audit.py
+python -m unittest -v test_mapping
+```
+
+The download uses three checksum-pinned archives. The audit holds the benchmark reference grid fixed and counts withheld change pixels as misses. The vegetation flag indicates a large vegetation-index change. Seasonal effects, cloud, shadow and registration flags are diagnostics without independent cause labels. The OSCD rectified TIFFs used here have no usable map CRS, so benchmark figures use image coordinates.
 
 ## Data and scope
 
-OSCD contains 24 image pairs from 2015–2018 and change labels focused on the built environment. Construction, demolition, vegetation change, and inconsistent acquisition conditions can look similar in the available bands. Scores describe this historical benchmark and require separate validation for a current monitoring application. Example imagery contains modified Copernicus Sentinel data. Refer to the [OSCD project page](https://rcdaudt.github.io/oscd/) and [Caye Daudt et al. (2018)](https://doi.org/10.1109/IGARSS.2018.8518015).
+The model is a screening prototype for analyst review of candidate changes. The measured recall, precision and scene-to-scene variation leave substantial uncertainty for automated alerts or decisions. The Brittany pair verifies the geospatial workflow. Its different processing level and lack of reference labels leave detection accuracy unmeasured there.
+
+The OSCD dataset is credited to Rodrigo Caye Daudt and collaborators and is catalogued under CC BY-NC-SA 4.0. The OSCD-derived media and example weights are provided for noncommercial portfolio and research evaluation under the same terms. The benchmark scenes and Brittany crops contain modified Copernicus Sentinel data (2015–2018). [OSCD dataset](https://rcdaudt.github.io/oscd/) · [Benchmark paper](https://doi.org/10.1109/IGARSS.2018.8518015) · [Dataset license listing](https://docs.torchgeo.org/en/stable/api/datasets.html) · [Creative Commons terms](https://creativecommons.org/licenses/by-nc-sa/4.0/) · [Sentinel-2 COG source](https://registry.opendata.aws/sentinel-2-l2a-cogs/)

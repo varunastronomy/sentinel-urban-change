@@ -1,0 +1,425 @@
+{
+  "official": {
+    "results": {
+      "Raw": {
+        "true_positive": 79469,
+        "false_positive": 100291,
+        "false_negative": 79608,
+        "true_negative": 2818568,
+        "labeled_pixels": 3077936,
+        "observed_pixels": 3077936,
+        "withheld_change_pixels": 0,
+        "false_alert_pixels_near_cloud": 3730,
+        "false_alert_pixels_near_shadow": 1593,
+        "false_alert_pixels_vegetation_proxy": 39748,
+        "change_f1": 0.4690691984641583,
+        "change_iou": 0.30639477499151785,
+        "precision": 0.4420838896306186,
+        "recall": 0.4995631046600074,
+        "coverage": 1.0,
+        "mean_city_f1": 0.382681729265336
+      },
+      "Registered": {
+        "true_positive": 78177,
+        "false_positive": 101737,
+        "false_negative": 80900,
+        "true_negative": 2817122,
+        "labeled_pixels": 3077936,
+        "observed_pixels": 3074095,
+        "withheld_change_pixels": 180,
+        "false_alert_pixels_near_cloud": 3519,
+        "false_alert_pixels_near_shadow": 1612,
+        "false_alert_pixels_vegetation_proxy": 40398,
+        "change_f1": 0.46123348407479847,
+        "change_iou": 0.2997423451195105,
+        "precision": 0.43452427270807165,
+        "recall": 0.4914412517208647,
+        "coverage": 0.9987520858133503,
+        "mean_city_f1": 0.37924891147149853
+      },
+      "Registered + QA": {
+        "true_positive": 71567,
+        "false_positive": 96606,
+        "false_negative": 87510,
+        "true_negative": 2822253,
+        "labeled_pixels": 3077936,
+        "observed_pixels": 2976382,
+        "withheld_change_pixels": 14703,
+        "false_alert_pixels_near_cloud": 0,
+        "false_alert_pixels_near_shadow": 0,
+        "false_alert_pixels_vegetation_proxy": 40242,
+        "change_f1": 0.4373842627960275,
+        "change_iou": 0.27990519510487594,
+        "precision": 0.4255558264406296,
+        "recall": 0.4498890474424335,
+        "coverage": 0.9670058116867927,
+        "mean_city_f1": 0.36260814826113397
+      },
+      "Review threshold": {
+        "true_positive": 63280,
+        "false_positive": 73261,
+        "false_negative": 95797,
+        "true_negative": 2845598,
+        "labeled_pixels": 3077936,
+        "observed_pixels": 2976382,
+        "withheld_change_pixels": 14703,
+        "false_alert_pixels_near_cloud": 0,
+        "false_alert_pixels_near_shadow": 0,
+        "false_alert_pixels_vegetation_proxy": 30506,
+        "change_f1": 0.4281200738791278,
+        "change_iou": 0.27236181769663165,
+        "precision": 0.4634505386660417,
+        "recall": 0.3977947786292173,
+        "coverage": 0.9670058116867927,
+        "mean_city_f1": 0.3491941336867244
+      }
+    },
+    "thresholds": {
+      "raw": 0.6,
+      "registered_and_qa": 0.6,
+      "review": 0.65
+    },
+    "review_validation": {
+      "precision": 0.30455230354778323,
+      "recall": 0.4727143869596031,
+      "target_met": true
+    },
+    "registration": {
+      "brasilia": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 4
+      },
+      "chongqing": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 4
+      },
+      "dubai": {
+        "shift_rows_columns": [
+          -0.2298725061553668,
+          -0.8087370847764745
+        ],
+        "tiles": 4
+      },
+      "lasvegas": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 4
+      },
+      "milano": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 4
+      },
+      "montpellier": {
+        "shift_rows_columns": [
+          0.08942372849738689,
+          -0.3582491609379588
+        ],
+        "tiles": 4
+      },
+      "norcia": {
+        "shift_rows_columns": [
+          0.6532231871885443,
+          0.10734450679812113
+        ],
+        "tiles": 3
+      },
+      "rio": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 4
+      },
+      "saclay_w": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 1
+      },
+      "valencia": {
+        "shift_rows_columns": [
+          -0.924188643909126,
+          0.6697885674235735
+        ],
+        "tiles": 4
+      }
+    }
+  },
+  "metro": {
+    "results": {
+      "Raw": {
+        "true_positive": 71691,
+        "false_positive": 172659,
+        "false_negative": 72298,
+        "true_negative": 2884893,
+        "labeled_pixels": 3201541,
+        "observed_pixels": 3201541,
+        "withheld_change_pixels": 0,
+        "false_alert_pixels_near_cloud": 5843,
+        "false_alert_pixels_near_shadow": 2128,
+        "false_alert_pixels_vegetation_proxy": 82390,
+        "change_f1": 0.36921864659485654,
+        "change_iou": 0.22640597761552259,
+        "precision": 0.29339472068753836,
+        "recall": 0.4978922000986186,
+        "coverage": 1.0,
+        "mean_city_f1": 0.27935677744686727
+      },
+      "Registered": {
+        "true_positive": 71480,
+        "false_positive": 173183,
+        "false_negative": 72509,
+        "true_negative": 2884369,
+        "labeled_pixels": 3201541,
+        "observed_pixels": 3198755,
+        "withheld_change_pixels": 143,
+        "false_alert_pixels_near_cloud": 5856,
+        "false_alert_pixels_near_shadow": 2147,
+        "false_alert_pixels_vegetation_proxy": 82243,
+        "change_f1": 0.36783549293455325,
+        "change_iou": 0.22536667801697502,
+        "precision": 0.29215696693002213,
+        "recall": 0.49642681038134856,
+        "coverage": 0.9991297940585486,
+        "mean_city_f1": 0.27802860758314474
+      },
+      "Registered + QA": {
+        "true_positive": 65785,
+        "false_positive": 165180,
+        "false_negative": 78204,
+        "true_negative": 2892372,
+        "labeled_pixels": 3201541,
+        "observed_pixels": 3112549,
+        "withheld_change_pixels": 13476,
+        "false_alert_pixels_near_cloud": 0,
+        "false_alert_pixels_near_shadow": 0,
+        "false_alert_pixels_vegetation_proxy": 81930,
+        "change_f1": 0.35089637662219897,
+        "change_iou": 0.2127800652717446,
+        "precision": 0.2848267053449657,
+        "recall": 0.45687517796498345,
+        "coverage": 0.9722033858070223,
+        "mean_city_f1": 0.2689518825453738
+      },
+      "Review threshold": {
+        "true_positive": 47893,
+        "false_positive": 79324,
+        "false_negative": 96096,
+        "true_negative": 2978228,
+        "labeled_pixels": 3201541,
+        "observed_pixels": 3112549,
+        "withheld_change_pixels": 13476,
+        "false_alert_pixels_near_cloud": 0,
+        "false_alert_pixels_near_shadow": 0,
+        "false_alert_pixels_vegetation_proxy": 35840,
+        "change_f1": 0.3531854015029166,
+        "change_iou": 0.21446579464697532,
+        "precision": 0.3764669816140925,
+        "recall": 0.33261568592045226,
+        "coverage": 0.9722033858070223,
+        "mean_city_f1": 0.2605500030175137
+      }
+    },
+    "thresholds": {
+      "raw": 0.6,
+      "registered_and_qa": 0.6,
+      "review": 0.7
+    },
+    "review_validation": {
+      "precision": 0.4255380200860832,
+      "recall": 0.46958862179064303,
+      "target_met": true
+    },
+    "registration": {
+      "aguasclaras": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 4
+      },
+      "bercy": {
+        "shift_rows_columns": [
+          -0.2464885878870433,
+          -0.5043580965600185
+        ],
+        "tiles": 4
+      },
+      "brasilia": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 4
+      },
+      "chongqing": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 4
+      },
+      "dubai": {
+        "shift_rows_columns": [
+          -0.2298725061553668,
+          -0.8087370847764745
+        ],
+        "tiles": 4
+      },
+      "lasvegas": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 4
+      },
+      "norcia": {
+        "shift_rows_columns": [
+          0.6532231871885443,
+          0.10734450679812113
+        ],
+        "tiles": 3
+      },
+      "paris": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 4
+      },
+      "saclay_e": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 1
+      },
+      "saclay_w": {
+        "shift_rows_columns": [
+          0.0,
+          0.0
+        ],
+        "tiles": 1
+      }
+    },
+    "epoch": 5,
+    "validation_f1": 0.44240749007543256,
+    "seed": 42,
+    "groups": {
+      "train": [
+        [
+          "abudhabi",
+          "abudhabi"
+        ],
+        [
+          "beihai",
+          "beihai"
+        ],
+        [
+          "beirut",
+          "beirut"
+        ],
+        [
+          "bordeaux",
+          "bordeaux"
+        ],
+        [
+          "hongkong",
+          "hongkong"
+        ],
+        [
+          "milano",
+          "milano"
+        ],
+        [
+          "mumbai",
+          "mumbai"
+        ],
+        [
+          "nantes",
+          "nantes"
+        ],
+        [
+          "pisa",
+          "pisa"
+        ],
+        [
+          "rio",
+          "rio"
+        ]
+      ],
+      "val": [
+        [
+          "cupertino",
+          "cupertino"
+        ],
+        [
+          "montpellier",
+          "montpellier"
+        ],
+        [
+          "rennes",
+          "rennes"
+        ],
+        [
+          "valencia",
+          "valencia"
+        ]
+      ],
+      "test": [
+        [
+          "aguasclaras",
+          "Brasília"
+        ],
+        [
+          "bercy",
+          "Paris"
+        ],
+        [
+          "brasilia",
+          "Brasília"
+        ],
+        [
+          "chongqing",
+          "chongqing"
+        ],
+        [
+          "dubai",
+          "dubai"
+        ],
+        [
+          "lasvegas",
+          "lasvegas"
+        ],
+        [
+          "norcia",
+          "norcia"
+        ],
+        [
+          "paris",
+          "Paris"
+        ],
+        [
+          "saclay_e",
+          "Paris"
+        ],
+        [
+          "saclay_w",
+          "Paris"
+        ]
+      ]
+    }
+  }
+}

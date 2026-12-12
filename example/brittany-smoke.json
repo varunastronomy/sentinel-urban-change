@@ -1,0 +1,46 @@
+{
+  "before": "example/brittany-before.tif",
+  "after": "example/brittany-after.tif",
+  "model": "example/metro-unet.pt",
+  "threshold": 0.6,
+  "score_calibrated": false,
+  "grid_crs": "EPSG:32630",
+  "reflectance_scale": 0.0001,
+  "r_g_b_nir_bands": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "cirrus_band": null,
+  "total_pixels": 36864,
+  "registration_enabled": false,
+  "cloud_shadow_withholding_enabled": false,
+  "usable_pixels": 36864,
+  "usable_fraction": 1.0,
+  "outside_overlap_pixels": 0,
+  "possible_cloud_pixels": 6,
+  "possible_shadow_pixels": 0,
+  "shift_rows_columns_applied_to_after": [
+    0.0,
+    0.0
+  ],
+  "registration_support_tiles": 0,
+  "candidate_pixels": 635,
+  "exported_polygons": 9,
+  "minimum_export_polygon_pixels": 4,
+  "test_scope": "Geospatial I/O smoke test on unlabelled Sentinel-2 L2A windows",
+  "catalog": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+  "stac_ids": [
+    "S2A_30UVU_20180517_0_L2A",
+    "S2A_30UVU_20180520_0_L2A"
+  ],
+  "grid_shape_rows_columns": [
+    192,
+    192
+  ],
+  "center_longitude_latitude": [
+    -3.089,
+    47.947
+  ]
+}
