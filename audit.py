@@ -131,7 +131,7 @@ def save_gif(out, row, threshold):
         draw = ImageDraw.Draw(canvas)
         draw.text((23, 13), f"{city.upper()}  /  SENTINEL-2", fill="#ccecdf", font=ImageFont.load_default(size=24))
         draw.text((23, 43), caption, fill="white", font=ImageFont.load_default(size=16))
-        draw.text((23, 571), "OSCD benchmark  •  Modified Copernicus Sentinel data",
+        draw.text((23, 571), "OSCD benchmark  /  Modified Copernicus Sentinel data",
                   fill="#c3cbda", font=ImageFont.load_default(size=15))
         frames.append(canvas)
     frames[0].save(out / f"{city}-before-after.gif", save_all=True, append_images=frames[1:],
