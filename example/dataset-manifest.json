@@ -1,0 +1,351 @@
+{
+  "archive_sha256": {
+    "Images": "940b87887511058a933e67cd6d0e43e2eb825a55d8e79a50983dee7f23003656",
+    "Train Labels": "89fb54cd12ad0dbea6c447528139dec305b865294215434bf6dd170fb8fd3ca5",
+    "Test Labels": "2e195eaa1b788b99fa93ea8073e3780bc0b763000b0c49dbf70548acf1e5d67d"
+  },
+  "bands": [
+    "B04",
+    "B03",
+    "B02",
+    "B08"
+  ],
+  "cities": [
+    {
+      "city": "abudhabi",
+      "split": "train",
+      "dates": [
+        "20160120",
+        "20180328"
+      ],
+      "shape": [
+        799,
+        785
+      ],
+      "valid": 627215,
+      "change": 23592
+    },
+    {
+      "city": "aguasclaras",
+      "split": "train",
+      "dates": [
+        "20150916",
+        "20171015"
+      ],
+      "shape": [
+        471,
+        525
+      ],
+      "valid": 247275,
+      "change": 4056
+    },
+    {
+      "city": "beihai",
+      "split": "train",
+      "dates": [
+        "20161209",
+        "20180309"
+      ],
+      "shape": [
+        902,
+        772
+      ],
+      "valid": 696344,
+      "change": 17318
+    },
+    {
+      "city": "beirut",
+      "split": "train",
+      "dates": [
+        "20150820",
+        "20171003"
+      ],
+      "shape": [
+        1180,
+        1070
+      ],
+      "valid": 1262600,
+      "change": 33918
+    },
+    {
+      "city": "bercy",
+      "split": "train",
+      "dates": [
+        "20161130",
+        "20170829"
+      ],
+      "shape": [
+        395,
+        360
+      ],
+      "valid": 142200,
+      "change": 1046
+    },
+    {
+      "city": "bordeaux",
+      "split": "train",
+      "dates": [
+        "20160504",
+        "20171026"
+      ],
+      "shape": [
+        517,
+        461
+      ],
+      "valid": 238337,
+      "change": 2380
+    },
+    {
+      "city": "brasilia",
+      "split": "test",
+      "dates": [
+        "20150916",
+        "20171017"
+      ],
+      "shape": [
+        433,
+        469
+      ],
+      "valid": 203077,
+      "change": 5242
+    },
+    {
+      "city": "chongqing",
+      "split": "test",
+      "dates": [
+        "20170414",
+        "20180402"
+      ],
+      "shape": [
+        730,
+        544
+      ],
+      "valid": 397120,
+      "change": 28637
+    },
+    {
+      "city": "cupertino",
+      "split": "val",
+      "dates": [
+        "20150918",
+        "20180326"
+      ],
+      "shape": [
+        1015,
+        788
+      ],
+      "valid": 799820,
+      "change": 18942
+    },
+    {
+      "city": "dubai",
+      "split": "test",
+      "dates": [
+        "20151211",
+        "20180330"
+      ],
+      "shape": [
+        774,
+        634
+      ],
+      "valid": 490716,
+      "change": 48689
+    },
+    {
+      "city": "hongkong",
+      "split": "train",
+      "dates": [
+        "20160927",
+        "20180323"
+      ],
+      "shape": [
+        695,
+        540
+      ],
+      "valid": 375300,
+      "change": 13379
+    },
+    {
+      "city": "lasvegas",
+      "split": "test",
+      "dates": [
+        "20150820",
+        "20180205"
+      ],
+      "shape": [
+        824,
+        716
+      ],
+      "valid": 589984,
+      "change": 45270
+    },
+    {
+      "city": "milano",
+      "split": "test",
+      "dates": [
+        "20161228",
+        "20180122"
+      ],
+      "shape": [
+        545,
+        558
+      ],
+      "valid": 304110,
+      "change": 2419
+    },
+    {
+      "city": "montpellier",
+      "split": "test",
+      "dates": [
+        "20150812",
+        "20171030"
+      ],
+      "shape": [
+        426,
+        451
+      ],
+      "valid": 192126,
+      "change": 13054
+    },
+    {
+      "city": "mumbai",
+      "split": "train",
+      "dates": [
+        "20151130",
+        "20180319"
+      ],
+      "shape": [
+        858,
+        557
+      ],
+      "valid": 477906,
+      "change": 12244
+    },
+    {
+      "city": "nantes",
+      "split": "train",
+      "dates": [
+        "20150821",
+        "20171014"
+      ],
+      "shape": [
+        522,
+        582
+      ],
+      "valid": 303804,
+      "change": 3449
+    },
+    {
+      "city": "norcia",
+      "split": "test",
+      "dates": [
+        "20150711",
+        "20171018"
+      ],
+      "shape": [
+        241,
+        385
+      ],
+      "valid": 92785,
+      "change": 1227
+    },
+    {
+      "city": "paris",
+      "split": "train",
+      "dates": [
+        "20161130",
+        "20171107"
+      ],
+      "shape": [
+        408,
+        390
+      ],
+      "valid": 159120,
+      "change": 458
+    },
+    {
+      "city": "pisa",
+      "split": "train",
+      "dates": [
+        "20150704",
+        "20180211"
+      ],
+      "shape": [
+        776,
+        718
+      ],
+      "valid": 557168,
+      "change": 9130
+    },
+    {
+      "city": "rennes",
+      "split": "val",
+      "dates": [
+        "20150821",
+        "20170621"
+      ],
+      "shape": [
+        339,
+        563
+      ],
+      "valid": 190857,
+      "change": 4932
+    },
+    {
+      "city": "rio",
+      "split": "test",
+      "dates": [
+        "20160424",
+        "20171011"
+      ],
+      "shape": [
+        353,
+        426
+      ],
+      "valid": 150378,
+      "change": 8552
+    },
+    {
+      "city": "saclay_e",
+      "split": "val",
+      "dates": [
+        "20160315",
+        "20170829"
+      ],
+      "shape": [
+        639,
+        688
+      ],
+      "valid": 439632,
+      "change": 4346
+    },
+    {
+      "city": "saclay_w",
+      "split": "test",
+      "dates": [
+        "20160315",
+        "20170829"
+      ],
+      "shape": [
+        639,
+        688
+      ],
+      "valid": 439632,
+      "change": 5018
+    },
+    {
+      "city": "valencia",
+      "split": "test",
+      "dates": [
+        "20160730",
+        "20171107"
+      ],
+      "shape": [
+        458,
+        476
+      ],
+      "valid": 218008,
+      "change": 969
+    }
+  ]
+}

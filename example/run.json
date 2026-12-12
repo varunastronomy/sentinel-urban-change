@@ -1,0 +1,90 @@
+{
+  "results": {
+    "Spectral difference": {
+      "mean_city_f1": 0.33762056873220175,
+      "change_f1": 0.3362013525751238,
+      "change_iou": 0.20206853341026287,
+      "precision": 0.23954782032510769,
+      "recall": 0.5636075611182007,
+      "true_positive": 89657,
+      "false_positive": 284619,
+      "false_negative": 69420,
+      "true_negative": 2634240
+    },
+    "Spatial tree": {
+      "mean_city_f1": 0.3829890447310788,
+      "change_f1": 0.3881721727704063,
+      "change_iou": 0.24082731803780544,
+      "precision": 0.27914485646592097,
+      "recall": 0.6369494018619913,
+      "true_positive": 101324,
+      "false_positive": 261656,
+      "false_negative": 57753,
+      "true_negative": 2657203
+    },
+    "Paired U-Net": {
+      "mean_city_f1": 0.382681729265336,
+      "change_f1": 0.4690691984641583,
+      "change_iou": 0.30639477499151785,
+      "precision": 0.4420838896306186,
+      "recall": 0.4995631046600074,
+      "true_positive": 79469,
+      "false_positive": 100291,
+      "false_negative": 79608,
+      "true_negative": 2818568
+    }
+  },
+  "splits": {
+    "train": [
+      "abudhabi",
+      "aguasclaras",
+      "beihai",
+      "beirut",
+      "bercy",
+      "bordeaux",
+      "hongkong",
+      "mumbai",
+      "nantes",
+      "paris",
+      "pisa"
+    ],
+    "test": [
+      "brasilia",
+      "chongqing",
+      "dubai",
+      "lasvegas",
+      "milano",
+      "montpellier",
+      "norcia",
+      "rio",
+      "saclay_w",
+      "valencia"
+    ],
+    "val": [
+      "cupertino",
+      "rennes",
+      "saclay_e"
+    ]
+  },
+  "thresholds": {
+    "Spectral difference": 0.04584976469328944,
+    "Spatial tree": 0.55,
+    "Paired U-Net": 0.6
+  },
+  "validation_mean_city_f1": {
+    "Spectral difference": 0.33461034491700725,
+    "Spatial tree": 0.3505608733449331,
+    "Paired U-Net": 0.4198835144224718
+  },
+  "selected_unet_epoch": 4,
+  "seed": 42,
+  "epochs": 5,
+  "patches_per_epoch": 96,
+  "test_pixels": 3077936,
+  "test_change_pixels": 159077,
+  "examples": [
+    "brasilia",
+    "chongqing"
+  ],
+  "runtime_seconds": 21.908076003000133
+}
