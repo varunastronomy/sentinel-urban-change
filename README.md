@@ -2,9 +2,22 @@
 
 A geospatial machine learning project that finds candidate changes between two satellite acquisitions and exports them for review in GIS. Trained and evaluated on real Sentinel-2 imagery and pixel-level labels from the Onera Satellite Change Detection (OSCD) benchmark.
 
-![Real Sentinel-2 before and after imagery over Chongqing, model candidates, quality flags and benchmark labels](example/chongqing-before-after.gif)
+[![Sentinel-2 over Chongqing before and after, with candidate changes in orange](example/sentinel-urban-change.webp)](#satellite-images-and-gifs)
 
-Chongqing, 14 April 2017 and 2 April 2018. [Brasília comparison](example/brasilia-comparison.png) · [Chongqing comparison](example/chongqing-comparison.png)
+[Satellite images and GIFs](#satellite-images-and-gifs) · [Benchmark results](#benchmark-results) · [Run the mapper](#map-a-georeferenced-pair)
+
+## Satellite images and GIFs
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="example/chongqing-change-review.gif" width="100%" alt="Loop through real Sentinel-2 acquisitions over Chongqing, candidate changes and errors against the reference labels"><br><strong>Chongqing benchmark review</strong><br><sub>14 April 2017 to 2 April 2018</sub></td>
+    <td width="50%" align="center"><img src="example/brittany-geotiff-to-gis.gif" width="100%" alt="Loop through two Sentinel-2 GeoTIFFs, the change raster, and the nine polygons exported for GIS review"><br><strong>Brittany GeoTIFF to GIS demo</strong><br><sub>17 to 20 May 2018</sub></td>
+  </tr>
+</table>
+
+The loops use real Sentinel-2 acquisitions and model outputs. The Chongqing review compares predictions with OSCD labels. The Brittany example shows the exported GIS polygons on imagery without reference labels.
+
+[Open the Chongqing GIF](example/chongqing-change-review.gif) · [Open the Brittany GIF](example/brittany-geotiff-to-gis.gif) · [Full Brasília comparison](example/brasilia-comparison.png) · [Full Chongqing comparison](example/chongqing-comparison.png)
 
 ## Benchmark results
 
@@ -55,6 +68,8 @@ For your input pair, supply co-gridded GeoTIFFs on the same north-up 10 m metre-
 | `quality.json` | Grid, thresholds, shift applied, coverage and candidate summary |
 
 Open the GeoTIFFs and GeoJSON together in a GIS to inspect the candidates against the acquisitions.
+
+![Brittany Sentinel-2 imagery with the nine candidate polygons exported by the mapper](example/brittany-candidate-map.webp)
 
 ## Reproduce the evaluations
 
