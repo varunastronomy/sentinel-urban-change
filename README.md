@@ -1,3 +1,9 @@
+<!-- PORTFOLIO_VISUAL_START -->
+<p align="center">
+  <img src="assets/portfolio-header.gif" width="960" alt="Sentinel-2 Urban Change · Compare dated acquisitions and export candidate changes for GIS review.">
+</p>
+<!-- PORTFOLIO_VISUAL_END -->
+
 # Urban Change Detection with Sentinel-2
 
 A geospatial machine learning project that finds candidate changes between two satellite acquisitions and exports them for review in GIS. Trained and evaluated on real Sentinel-2 imagery and pixel-level labels from the Onera Satellite Change Detection (OSCD) benchmark.
